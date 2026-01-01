@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Expenses</title>
+    <style>
+      body {
+        font-family: Arial;
+        max-width: 700px;
+        margin: 40px auto;
+      }
+      input,
+      button {
+        width: 100%;
+        padding: 8px;
+        margin: 6px 0;
+      }
+      .section {
+        margin-bottom: 30px;
+      }
+      .expense {
+        border-bottom: 1px solid #ccc;
+        padding: 6px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Expense Manager</h1>
+
+    <!-- ADD EXPENSE -->
+    <div class="section">
+      <h2>Add Expense</h2>
+
+      <form id="addExpenseForm">
+        <input
+          type="number"
+          id="userIdAdd"
+          placeholder="User ID (add)"
+          required
+        />
+        <input type="text" id="category" placeholder="Category" required />
+        <input
+          type="text"
+          id="description"
+          placeholder="Description"
+          required
+        />
+        <input
+          type="number"
+          step="0.01"
+          id="amount"
+          placeholder="Amount"
+          required
+        />
+        <input type="datetime-local" id="time" />
+        <button type="submit">Add Expense</button>
+      </form>
+    </div>
+
+    <!-- GET EXPENSES -->
+    <div class="section">
+      <h2>Get Expenses</h2>
+
+      <input type="number" id="userIdGet" placeholder="User ID (get)" />
+      <button onclick="loadExpenses()">Load Expenses</button>
+
+      <div id="expenses"></div>
+    </div>
+
+    <script>
+      // ADD EXPENSE
+      document
+        .getElementById("addExpenseForm")
+        .addEventListener("submit", async (e) => {
+          e.preventDefault();
+
+          const userId = document.getElementById("userIdAdd").value;
+
+          const expense = {
+            category: document.getElementById("category").value,
+            description: document.getElementById("description").value,
+            amount: document.getElementById("amount").value,
+            time: document.getElementById("time").value || null,
+          };
+
+          await fetch(`/api/expenses/${userId}`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(expense),
+          });
+
+          alert("Expense added!");
+          document.getElementById("addExpenseForm").reset();
+        });
+
+      // GET EXPENSES
+      async function loadExpenses() {
+        const userId = document.getElementById("userIdGet").value;
+        if (!userId) {
+          alert("Please enter User ID");
+          return;
+        }
+
+        const response = await fetch(`/api/expenses/${userId}`);
+        const data = await response.json();
+
+        const container = document.getElementById("expenses");
+        container.innerHTML = "";
+
+        if (data.length === 0) {
+          container.innerText = "No expenses found.";
+          return;
+        }
+
+        data.forEach((e) => {
+          const div = document.createElement("div");
+          div.className = "expense";
+          div.innerText = `${e.category} | ${e.description} | ${e.amount} | ${e.time}`;
+          container.appendChild(div);
+        });
+      }
+    </script>
+  </body>
+</html>

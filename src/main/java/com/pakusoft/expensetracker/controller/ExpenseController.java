@@ -1,33 +1,30 @@
 package com.pakusoft.expensetracker.controller;
 
 import com.pakusoft.expensetracker.model.Expense;
+import com.pakusoft.expensetracker.service.ExpenseService;
 import org.springframework.web.bind.annotation.*;
 
-import java.time.LocalDateTime;
-import java.util.*;
-import java.util.stream.Collectors;
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/expenses")
 public class ExpenseController {
 
-  private final List<Expense> expenses = new ArrayList<>();
+  private final ExpenseService expenseService;
+
+  public ExpenseController(ExpenseService expenseService) {
+    this.expenseService = expenseService;
+  }
 
   @GetMapping("/{userId}")
   public List<Expense> getExpenses(@PathVariable Long userId) {
-    return expenses.stream().filter(e -> e.getUserId().equals(userId)).collect(Collectors.toList());
+    return expenseService.getExpensesForUser(userId);
   }
 
   @PostMapping("/{userId}")
   public Expense addExpense(@PathVariable Long userId, @RequestBody Expense expense) {
-    expense.setUserId(userId);
-
-    if (expense.getTime() == null) {
-      expense.setTime(LocalDateTime.now());
-    }
-
-    expenses.add(expense);
-    return expense;
+    return expenseService.addExpense(userId, expense);
   }
 }
+
 

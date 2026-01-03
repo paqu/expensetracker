@@ -1,9 +1,14 @@
 package com.pakusoft.expensetracker.model;
 
+import jakarta.persistence.*;
 import java.time.LocalDateTime;
 
+@Entity
+@Table(name = "expenses")
 public class Expense {
 
+  @Id
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
   private Long userId;
   private String category;
   private String description;

@@ -9,6 +9,9 @@ public class Expense {
 
   @Id
   @GeneratedValue(strategy = GenerationType.IDENTITY)
+  private Long id;
+
+  @Column(nullable = false)
   private Long userId;
   private String category;
   private String description;
@@ -26,7 +29,6 @@ public class Expense {
     this.time = time;
   }
 
-  // getters & setters
 
   public Long getUserId() {
     return userId;

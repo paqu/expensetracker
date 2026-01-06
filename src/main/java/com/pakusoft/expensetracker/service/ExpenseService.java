@@ -1,10 +1,10 @@
 package com.pakusoft.expensetracker.service;
 
+import org.springframework.transaction.annotation.Transactional;
 import com.pakusoft.expensetracker.model.Expense;
 import com.pakusoft.expensetracker.repository.ExpenseRepository;
 import org.springframework.stereotype.Service;
 
-import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
@@ -16,18 +16,14 @@ public class ExpenseService {
     this.expenseRepository = expenseRepository;
   }
 
-  public List<Expense> getExpensesForUser(Long userId) {
-    return expenseRepository.findByUserId(userId);
-  }
-
+  @Transactional
   public Expense addExpense(Long userId, Expense expense) {
     expense.setUserId(userId);
-
-    if (expense.getTime() == null) {
-      expense.setTime(LocalDateTime.now());
-    }
-
     return expenseRepository.save(expense);
+  }
+
+  public List<Expense> getExpensesForUser(Long userId) {
+    return expenseRepository.findByUserId(userId);
   }
 }
 

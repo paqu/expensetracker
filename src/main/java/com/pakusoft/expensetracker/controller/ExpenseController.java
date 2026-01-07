@@ -1,5 +1,8 @@
 package com.pakusoft.expensetracker.controller;
 
+
+import jakarta.validation.Valid;
+
 import com.pakusoft.expensetracker.controller.dto.ExpenseCreateRequest;
 import com.pakusoft.expensetracker.controller.dto.ExpenseResponse;
 import com.pakusoft.expensetracker.mapper.ExpenseMapper;
@@ -23,7 +26,7 @@ public class ExpenseController {
 
   @PostMapping("/{userId}")
   public ExpenseResponse addExpense(@PathVariable Long userId,
-      @RequestBody ExpenseCreateRequest request) {
+      @Valid @RequestBody ExpenseCreateRequest request) {
     Expense expense = expenseMapper.toEntity(request);
     Expense saved = expenseService.addExpense(userId, expense);
     return expenseMapper.toResponse(saved);

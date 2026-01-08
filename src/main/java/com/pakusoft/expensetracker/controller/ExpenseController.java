@@ -10,7 +10,9 @@ import com.pakusoft.expensetracker.model.Expense;
 import com.pakusoft.expensetracker.service.ExpenseService;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
 
 @RestController
 @RequestMapping("/api/expenses")
@@ -33,8 +35,10 @@ public class ExpenseController {
   }
 
   @GetMapping("/{userId}")
-  public List<ExpenseResponse> getExpenses(@PathVariable Long userId) {
-    return expenseMapper.toResponseList(expenseService.getExpensesForUser(userId));
+  public Page<ExpenseResponse> getExpenses(@PathVariable Long userId,
+      @PageableDefault(size = 10, sort = "time") Pageable pageable) {
+
+    return expenseService.getExpensesForUser(userId, pageable).map(expenseMapper::toResponse);
   }
 }
 

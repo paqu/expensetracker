@@ -5,7 +5,8 @@ import com.pakusoft.expensetracker.model.Expense;
 import com.pakusoft.expensetracker.repository.ExpenseRepository;
 import org.springframework.stereotype.Service;
 
-import java.util.List;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
 @Service
 public class ExpenseService {
@@ -22,8 +23,9 @@ public class ExpenseService {
     return expenseRepository.save(expense);
   }
 
-  public List<Expense> getExpensesForUser(Long userId) {
-    return expenseRepository.findByUserId(userId);
+  public Page<Expense> getExpensesForUser(Long userId, Pageable pageable) {
+    return expenseRepository.findByUserId(userId, pageable);
   }
 }
+
 

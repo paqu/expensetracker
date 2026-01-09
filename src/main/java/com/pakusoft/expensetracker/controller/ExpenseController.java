@@ -37,8 +37,27 @@ public class ExpenseController {
   @GetMapping("/{userId}")
   public Page<ExpenseResponse> getExpenses(@PathVariable Long userId,
       @PageableDefault(size = 10, sort = "time") Pageable pageable) {
-
     return expenseService.getExpensesForUser(userId, pageable).map(expenseMapper::toResponse);
   }
+
+  @GetMapping("/{userId}/{expenseId}")
+  public ExpenseResponse getExpense(@PathVariable Long userId, @PathVariable Long expenseId) {
+    Expense expense = expenseService.getExpense(userId, expenseId);
+    return expenseMapper.toResponse(expense);
+  }
+
+  @PutMapping("/{userId}/{expenseId}")
+  public ExpenseResponse updateExpense(@PathVariable Long userId, @PathVariable Long expenseId,
+      @Valid @RequestBody ExpenseCreateRequest request) {
+    Expense updated = expenseMapper.toEntity(request);
+    Expense saved = expenseService.updateExpense(userId, expenseId, updated);
+    return expenseMapper.toResponse(saved);
+  }
+
+  @DeleteMapping("/{userId}/{expenseId}")
+  public void deleteExpense(@PathVariable Long userId, @PathVariable Long expenseId) {
+    expenseService.deleteExpense(userId, expenseId);
+  }
 }
+
 

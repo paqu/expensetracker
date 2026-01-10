@@ -2,6 +2,7 @@ package com.pakusoft.expensetracker.model;
 
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
+import java.math.BigDecimal;
 
 @Entity
 @Table(name = "expenses")
@@ -15,12 +16,12 @@ public class Expense {
   private Long userId;
   private String category;
   private String description;
-  private double amount;
+  private BigDecimal amount;
   private LocalDateTime time;
 
   public Expense() {}
 
-  public Expense(Long userId, String category, String description, double amount,
+  public Expense(Long userId, String category, String description, BigDecimal amount,
       LocalDateTime time) {
     this.userId = userId;
     this.category = category;
@@ -54,11 +55,11 @@ public class Expense {
     this.description = description;
   }
 
-  public double getAmount() {
+  public BigDecimal getAmount() {
     return amount;
   }
 
-  public void setAmount(double amount) {
+  public void setAmount(BigDecimal amount) {
     this.amount = amount;
   }
 

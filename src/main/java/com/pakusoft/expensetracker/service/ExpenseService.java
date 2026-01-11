@@ -8,6 +8,8 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
+import com.pakusoft.expensetracker.exception.ResourceNotFoundException;
+
 @Service
 public class ExpenseService {
 
@@ -28,8 +30,8 @@ public class ExpenseService {
   }
 
   public Expense getExpense(Long userId, Long expenseId) {
-    Expense expense = expenseRepository.findById(expenseId)
-        .orElseThrow(() -> new EntityNotFoundException("Expense not found"));
+    Expense expense = expenseRepository.findById(expenseId).orElseThrow(
+        () -> new ResourceNotFoundException("Expense with id " + expenseId + " not found"));
 
     validateOwnership(userId, expense);
     return expense;

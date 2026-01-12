@@ -1,7 +1,7 @@
 package com.pakusoft.expensetracker.mapper;
 
-import com.pakusoft.expensetracker.controller.dto.ExpenseCreateRequest;
-import com.pakusoft.expensetracker.controller.dto.ExpenseResponse;
+import com.pakusoft.expensetracker.dto.ExpenseCreateRequest;
+import com.pakusoft.expensetracker.dto.ExpenseResponse;
 import com.pakusoft.expensetracker.model.Expense;
 import org.mapstruct.Mapper;
 

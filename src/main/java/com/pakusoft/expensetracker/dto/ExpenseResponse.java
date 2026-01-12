@@ -1,28 +1,25 @@
-package com.pakusoft.expensetracker.controller.dto;
+package com.pakusoft.expensetracker.dto;
 
-import jakarta.validation.constraints.*;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
-public class ExpenseCreateRequest {
+public class ExpenseResponse {
 
-  @NotNull(message = "Amount is required")
-  @Positive(message = "Amount must be greater than 0")
+  private Long id;
   private BigDecimal amount;
-
-  @NotBlank(message = "Description is required")
-  @Size(max = 255, message = "Description must be at most 255 characters")
   private String description;
-
-  @NotBlank(message = "Category is required")
-  @Size(max = 100, message = "Category must be at most 100 characters")
+  private LocalDateTime time;
   private String category;
 
-  @NotNull(message = "Time is required")
-  @PastOrPresent(message = "Time cannot be in the future")
-  private LocalDateTime time;
+  public ExpenseResponse() {}
 
-  public ExpenseCreateRequest() {}
+  public Long getId() {
+    return id;
+  }
+
+  public void setId(Long id) {
+    this.id = id;
+  }
 
   public BigDecimal getAmount() {
     return amount;
@@ -56,5 +53,4 @@ public class ExpenseCreateRequest {
     this.time = time;
   }
 }
-
 

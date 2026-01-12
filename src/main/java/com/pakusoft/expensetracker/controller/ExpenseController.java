@@ -3,8 +3,8 @@ package com.pakusoft.expensetracker.controller;
 
 import jakarta.validation.Valid;
 
-import com.pakusoft.expensetracker.controller.dto.ExpenseCreateRequest;
-import com.pakusoft.expensetracker.controller.dto.ExpenseResponse;
+import com.pakusoft.expensetracker.dto.ExpenseCreateRequest;
+import com.pakusoft.expensetracker.dto.ExpenseResponse;
 import com.pakusoft.expensetracker.mapper.ExpenseMapper;
 import com.pakusoft.expensetracker.model.Expense;
 import com.pakusoft.expensetracker.service.ExpenseService;

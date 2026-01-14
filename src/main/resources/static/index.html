@@ -107,12 +107,12 @@
         const container = document.getElementById("expenses");
         container.innerHTML = "";
 
-        if (data.length === 0) {
+        if (data.numberOfElements === 0) {
           container.innerText = "No expenses found.";
           return;
         }
 
-        data.forEach((e) => {
+        data.content.forEach((e) => {
           const div = document.createElement("div");
           div.className = "expense";
           div.innerText = `${e.category} | ${e.description} | ${e.amount} | ${e.time}`;

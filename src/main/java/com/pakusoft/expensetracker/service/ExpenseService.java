@@ -2,6 +2,7 @@ package com.pakusoft.expensetracker.service;
 
 import com.pakusoft.expensetracker.model.Expense;
 import com.pakusoft.expensetracker.repository.ExpenseRepository;
+import com.pakusoft.expensetracker.dto.MonthlyExpenseSummary;
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -49,6 +50,14 @@ public class ExpenseService {
     return expenseRepository.save(existing);
   }
 
+  public MonthlyExpenseSummary getMonthlySummary(Long userId, int year, int month) {
+    MonthlyExpenseSummary summary = new MonthlyExpenseSummary();
+    /* todo */
+    return summary;
+  }
+
+
+
   @Transactional
   public void deleteExpense(Long userId, Long expenseId) {
     Expense expense = getExpense(userId, expenseId);
@@ -62,6 +71,7 @@ public class ExpenseService {
       // don't say "forbidden" - prevents user-enumeration
     }
   }
+
 }
 
 

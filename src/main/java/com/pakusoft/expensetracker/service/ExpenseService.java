@@ -10,6 +10,12 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
 import com.pakusoft.expensetracker.exception.ResourceNotFoundException;
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.time.LocalDateTime;
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 @Service
 public class ExpenseService {
@@ -50,10 +56,37 @@ public class ExpenseService {
     return expenseRepository.save(existing);
   }
 
+
   public MonthlyExpenseSummary getMonthlySummary(Long userId, int year, int month) {
-    MonthlyExpenseSummary summary = new MonthlyExpenseSummary();
-    /* todo */
-    return summary;
+    LocalDateTime startDate = LocalDateTime.of(year, month, 1, 0, 0);
+    LocalDateTime endDate = startDate.plusMonths(1);
+
+    List<Expense> expenses =
+        expenseRepository.findByUserIdAndTimeBetween(userId, startDate, endDate);
+
+    return calculateSummary(expenses, year, month);
+  }
+
+  private MonthlyExpenseSummary calculateSummary(List<Expense> expenses, int year, int month) {
+    if (expenses.isEmpty()) {
+      return new MonthlyExpenseSummary(year, month, BigDecimal.ZERO, 0L, Map.of(), BigDecimal.ZERO);
+    }
+
+    BigDecimal totalAmount =
+        expenses.stream().map(Expense::getAmount).reduce(BigDecimal.ZERO, BigDecimal::add);
+
+    Long expenseCount = (long) expenses.size();
+
+    BigDecimal averageExpense =
+        totalAmount.divide(BigDecimal.valueOf(expenseCount), 2, RoundingMode.HALF_UP);
+
+    Map<String, BigDecimal> byCategory = expenses.stream()
+        .collect(Collectors.groupingBy(
+            expense -> expense.getCategory() != null ? expense.getCategory() : "Uncategorized",
+            Collectors.reducing(BigDecimal.ZERO, Expense::getAmount, BigDecimal::add)));
+
+    return new MonthlyExpenseSummary(year, month, totalAmount, expenseCount, byCategory,
+        averageExpense);
   }
 
 

@@ -1,6 +1,8 @@
 package com.pakusoft.expensetracker.controller;
 
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
 import com.pakusoft.expensetracker.dto.ExpenseCreateRequest;
 import com.pakusoft.expensetracker.dto.ExpenseResponse;
 import com.pakusoft.expensetracker.dto.MonthlyExpenseSummary;
@@ -118,7 +120,8 @@ public class ExpenseController {
   public ResponseEntity<MonthlyExpenseSummary> getMonthlySummary(
       @Parameter(description = "User ID", required = true) @PathVariable Long userId,
       @Parameter(description = "Year (e.g. 2024)", required = true) @RequestParam int year,
-      @Parameter(description = "Month (1-12)", required = true) @RequestParam int month) {
+      @Parameter(description = "Month (1-12)",
+          required = true) @RequestParam @Min(1) @Max(12) int month) {
     MonthlyExpenseSummary summary = expenseService.getMonthlySummary(userId, year, month);
     return ResponseEntity.ok(summary);
   }

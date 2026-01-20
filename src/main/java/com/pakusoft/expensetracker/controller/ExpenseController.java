@@ -108,7 +108,7 @@ public class ExpenseController {
     return ResponseEntity.noContent().build();
   }
 
-  @GetMapping("/{userId}/summary/{year}/{month}")
+  @GetMapping("/{userId}/summary")
   @Operation(summary = "Get monthly summary",
       description = "Returns expense summary for the specified month and year")
   @ApiResponses(value = {
@@ -117,8 +117,8 @@ public class ExpenseController {
       @ApiResponse(responseCode = "404", description = "User not found")})
   public ResponseEntity<MonthlyExpenseSummary> getMonthlySummary(
       @Parameter(description = "User ID", required = true) @PathVariable Long userId,
-      @Parameter(description = "Year (e.g. 2024)", required = true) @PathVariable int year,
-      @Parameter(description = "Month (1-12)", required = true) @PathVariable int month) {
+      @Parameter(description = "Year (e.g. 2024)", required = true) @RequestParam int year,
+      @Parameter(description = "Month (1-12)", required = true) @RequestParam int month) {
     MonthlyExpenseSummary summary = expenseService.getMonthlySummary(userId, year, month);
     return ResponseEntity.ok(summary);
   }
